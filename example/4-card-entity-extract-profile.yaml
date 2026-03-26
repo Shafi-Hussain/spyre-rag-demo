@@ -1,0 +1,28 @@
+apiVersion: infrastructure.opendatahub.io/v1
+kind: HardwareProfile
+metadata:
+  annotations:
+    opendatahub.io/dashboard-feature-visibility: '[]'
+    opendatahub.io/disabled: "false"
+    opendatahub.io/display-name: entity-extract-profile
+  name: entity-extract-profile
+  namespace: redhat-ods-applications
+spec:
+  identifiers:
+  - defaultCount: "16"
+    displayName: CPU
+    identifier: cpu
+    maxCount: "16"
+    minCount: "16"
+    resourceType: CPU
+  - defaultCount: 64Gi
+    displayName: Memory
+    identifier: memory
+    maxCount: 128Gi
+    minCount: 32Gi
+    resourceType: Memory
+  - defaultCount: 1
+    displayName: Spyre Card
+    identifier: ibm.com/spyre_pf
+    maxCount: 1
+    minCount: 1

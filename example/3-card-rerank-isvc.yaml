@@ -1,0 +1,37 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  annotations:
+    opendatahub.io/hardware-profile-name: rerank-profile
+    opendatahub.io/hardware-profile-namespace: redhat-ods-applications
+    opendatahub.io/model-type: generative
+    openshift.io/description: ""
+    openshift.io/display-name: rerank
+    security.opendatahub.io/enable-auth: "false"
+    serving.kserve.io/deploymentMode: RawDeployment
+    serving.kserve.io/stop: "false"
+    haproxy.router.openshift.io/timeout: "10m"
+  labels:
+    networking.kserve.io/visibility: exposed
+    opendatahub.io/dashboard: "true"
+  name: rerank
+  namespace: rhoai-spyre
+spec:
+  predictor:
+    maxReplicas: 1
+    minReplicas: 1
+    model:
+      args:
+      - --tensor-parallel-size=1
+      env:
+      - name: VLLM_SPYRE_WARMUP_BATCH_SIZES
+        value: "4"
+      - name: VLLM_SPYRE_WARMUP_PROMPT_LENS
+        value: "512"
+      - name: VLLM_SPYRE_USE_CHUNKED_PREFILL
+        value: "0"
+      modelFormat:
+        name: vLLM
+      name: ""
+      storageUri: hf://BAAI/bge-reranker-v2-m3
+  servingRuntimeName: vllm-spyre-ppc64le-runtime

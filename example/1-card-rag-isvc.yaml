@@ -1,0 +1,36 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  annotations:
+    opendatahub.io/hardware-profile-name: rag-profile
+    opendatahub.io/hardware-profile-namespace: redhat-ods-applications
+    opendatahub.io/model-type: generative
+    openshift.io/description: ""
+    openshift.io/display-name: rag
+    security.opendatahub.io/enable-auth: "false"
+    serving.kserve.io/deploymentMode: RawDeployment
+    serving.kserve.io/stop: "false"
+    haproxy.router.openshift.io/timeout: "10m"
+  labels:
+    networking.kserve.io/visibility: exposed
+    opendatahub.io/dashboard: "true"
+  name: rag
+  namespace: rhoai-spyre
+spec:
+  predictor:
+    maxReplicas: 1
+    minReplicas: 1
+    model:
+      args:
+      - --tensor-parallel-size=4
+      - --max-model-len=32768
+      - --max-num-seqs=32
+      - --enable-prefix-caching
+      env:
+      - name: VLLM_SPYRE_USE_CB
+        value: "1"
+      modelFormat:
+        name: vLLM
+      name: ""
+      storageUri: hf://ibm-granite/granite-3.3-8b-instruct
+  servingRuntimeName: vllm-spyre-ppc64le-runtime
